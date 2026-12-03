@@ -2,9 +2,9 @@ import json,os,re
 W=re.compile(r'\w+').findall
 N=lambda s:[w for w in W(s)if w!='I'and w[0].isupper()]
 M={'hap':'yay','sad':'sorry','tir':'rest','anx':'breathe','ang':'vent','exc':'thrilling','lon':'company','bor':'game'}
-O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
-f=os.listdir('/input')[0]
-n,m,h,s=json.load(open('/input/'+f,'rb')).values()
+I=os.getenv('MAKEFUN_INPUT_DIR','/input');O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+f=os.listdir(I)[0]
+n,m,h,s=json.load(open(I+'/'+f,'rb')).values()
 w={x.lower()for x in W(s)if len(x)>2}
 r=[]
 for x in h:
